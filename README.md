@@ -4,7 +4,7 @@
 
 ![demo](docs/demo.png)
 
-🎬 **Video del demo (sin audio, con subtítulos):** [docs/demo.mp4](docs/demo.mp4)
+🎬 **Video del demo (narrado, con subtítulos):** [docs/demo.mp4](docs/demo.mp4)
 
 ## El problema
 
@@ -79,14 +79,14 @@ npm start        # demo web en http://localhost:3000
 ```
 
 ```bash
-npm test         # 10 tests del motor de reglas y los flujos
+npm test         # 11 tests del motor de reglas y los flujos
 ```
 
-Para volver a grabar el video del demo (requiere Playwright y el servidor corriendo):
+Para volver a grabar el video narrado (requiere Playwright, ffmpeg y [Piper TTS](https://github.com/rhasspy/piper) con la voz `es_MX-claude-high`):
 
-```bash
-node scripts/record-demo.cjs http://localhost:3000 docs
-```
+1. Genera un `.wav` por escena con el texto de `scripts/narration.json` y un `durations.json` con la duración de cada uno en milisegundos.
+2. Con el servidor corriendo, graba el video: `node scripts/record-demo.cjs http://localhost:3000 out out/durations.json`
+3. Mezcla el audio: `python3 scripts/mix-narration.py out/<video>.webm out/marks.json out docs/demo.mp4`
 
 Para que Claude interprete los pedidos (opcional):
 

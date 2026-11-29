@@ -1,0 +1,20 @@
+{
+  "intro": "Esto es Encargo: remesas con propósito. Un agente financiero con dos dueños. La plata no viaja hasta que hace falta.",
+  "personas": "Valentina vive en Miami y mantiene a su mamá, Rosa, que vive en Rosario, Argentina. Valentina deja sus dólares digitales en Belo, generando rendimiento, y define las reglas. Rosa solo le pide al agente lo que necesita, por chat.",
+  "reglas": "Estas son las reglas de Valentina: sobres por categoría, cada uno con un tope mensual, y un monto hasta el que el agente puede aprobar solo.",
+  "luz1": "Rosa escribe que le llegó la factura de la luz, y la adjunta.",
+  "luz2": "El pedido cumple todas las reglas. El agente cotiza, saca solo los dólares necesarios del rendimiento, los convierte, y le paga directo a la empresa de luz.",
+  "luz3": "Valentina recibe una explicación en lenguaje simple: cuánto se pagó, a qué tipo de cambio, cuánto queda en el sobre, y qué reglas se revisaron.",
+  "dent1": "Ahora Rosa pide algo más grande: el dentista.",
+  "dent2": "Este monto supera lo que el agente puede aprobar solo. Entonces le pide autorización a Valentina, y le explica por qué.",
+  "dent3": "Valentina aprueba desde su celular, y el agente le paga directo a la clínica.",
+  "scam1": "Ahora, a Rosa la llamó alguien que dice ser del banco.",
+  "scam2": "El agente reconoce el patrón de una estafa. No mueve dinero, le recuerda a Rosa que el banco nunca pide transferencias por teléfono, y le avisa a Valentina para que la llame.",
+  "rule1": "Valentina también puede cambiar las reglas escribiendo como habla.",
+  "rule2": "El agente traduce la instrucción a un cambio exacto, y no lo aplica hasta que ella lo confirma.",
+  "rule3": "La nueva regla queda vigente, y registrada en la bitácora.",
+  "time": "Mientras tanto, pasan los días. Los dólares siguen generando rendimiento, y el ahorro frente a una remesa tradicional se va acumulando.",
+  "cash": "Rosa pide efectivo para la feria. Está dentro del nuevo límite, así que recibe un código de retiro. No necesita cuenta bancaria.",
+  "ledger": "Cada pedido, cada decisión y cada pago queda en una bitácora encadenada. Si alguien la modifica, se detecta.",
+  "outro": "Encargo. La inteligencia artificial propone, las reglas disponen, y la familia decide."
+}

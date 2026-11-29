@@ -75,3 +75,10 @@ test('bloquea señales de estafa', async () => {
   assert.equal(r.status, 'denied');
   assert.ok(r.checks.some((c) => c.rule === 'alerta_estafa'));
 });
+
+test('regla compuesta hereda el sobre de la frase anterior', () => {
+  assert.deepEqual(localParseRules('En efectivo dejale hasta 100 dólares por mes y aprobá solo hasta 60'), [
+    { path: 'envelopes.libre.limitUSD', to: 100 },
+    { path: 'envelopes.libre.autoApproveUSD', to: 60 },
+  ]);
+});

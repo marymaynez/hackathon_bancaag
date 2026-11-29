@@ -105,13 +105,17 @@ const ENV_WORDS = {
 export function localParseRules(text) {
   const t = norm(text);
   const patch = [];
+  let lastEnv = null;
   const num = (s) => { const a = extractAmount('US$' + s); return a?.amount; };
   for (const sentence of t.split(/[.;\n]|\by\b(?=\s+(?:que|en|el|la|hasta|no|aprob))/)) {
     const m = sentence.match(/(\d[\d.,]*)/);
     if (!m) continue;
     const value = num(m[1]);
-    const env = Object.entries(ENV_WORDS).find(([, ws]) => ws.some((w) => sentence.includes(w)))?.[0];
-    if (/presupuesto|al mes en total|mensual total|por mes en total/.test(sentence) && !env) {
+    // Si la frase no nombra un sobre ("…y aprobá solo hasta 60"), hereda el de la frase anterior.
+    const own = Object.entries(ENV_WORDS).find(([, ws]) => ws.some((w) => sentence.includes(w)))?.[0];
+    const env = own || lastEnv;
+    lastEnv = env;
+    if (/presupuesto|al mes en total|mensual total|por mes en total/.test(sentence) && !own) {
       patch.push({ path: 'monthlyBudgetUSD', to: value });
     } else if (/por operacion|por pago|por transaccion/.test(sentence)) {
       patch.push({ path: 'rules.maxPerTxUSD', to: value });
