@@ -4,7 +4,9 @@
 
 ![demo](docs/demo.png)
 
-🎬 **Video del demo (narrado, con subtítulos):** [docs/demo.mp4](docs/demo.mp4)
+🎥 **Video del pitch completo (problema, solución, demo y viabilidad):** [docs/video_completo.mp4](docs/video_completo.mp4)
+
+🎬 **Solo la demo, narrada:** [docs/demo.mp4](docs/demo.mp4)
 
 ## El problema
 
