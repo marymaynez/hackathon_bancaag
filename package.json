@@ -1,0 +1,20 @@
+{
+  "name": "encargo",
+  "version": "0.1.0",
+  "description": "Encargo: remesas con propósito. Un agente financiero con dos dueños (quien manda la plata y quien la usa), construido sobre productos tipo Belo (USD digital, rendimiento, FX, pagos).",
+  "type": "module",
+  "main": "src/agent.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node scripts/demo.js",
+    "mcp": "node src/mcp-server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "*"
+  },
+  "license": "MIT"
+}

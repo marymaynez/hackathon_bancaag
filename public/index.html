@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encargo · remesas con propósito</title>
+<style>
+  :root {
+    --bg: #f6f3ee; --panel: #ffffff; --ink: #1d1b18; --muted: #6f6a62; --line: #e4ded4;
+    --accent: #1f6f5c; --accent-soft: #e3f1ec; --warn: #a15c07; --warn-soft: #fbf0dd; --bad: #a3322a; --bad-soft: #f9e4e1;
+    --bubble-me: #dff3e4; --bubble-agent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151412; --panel: #1f1d1a; --ink: #f1ede6; --muted: #a39d93; --line: #34312c;
+      --accent: #5cc0a4; --accent-soft: #1f3a33; --warn: #e3a64a; --warn-soft: #3a2e1c; --bad: #ec7d73; --bad-soft: #3d2220;
+      --bubble-me: #23402f; --bubble-agent: #2a2824; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  h1 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 8px; }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  main { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr) minmax(300px, 1fr); gap: 16px; padding: 16px 24px 32px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; padding: 16px; } header { padding: 16px; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
+  section > h2 { margin: 0; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  section > h2 span { color: var(--muted); font-weight: 400; }
+  .scroll { overflow-y: auto; padding: 12px 16px; flex: 1; max-height: 62vh; }
+  .chat .msg { max-width: 88%; padding: 8px 12px; border-radius: 12px; margin: 6px 0; white-space: pre-wrap; border: 1px solid var(--line); }
+  .chat .me { background: var(--bubble-me); margin-left: auto; border-bottom-right-radius: 4px; }
+  .chat .agent { background: var(--bubble-agent); border-bottom-left-radius: 4px; }
+  .code { font: 600 18px ui-monospace, monospace; letter-spacing: .15em; display: inline-block; margin-top: 4px; }
+  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  input[type=text] { flex: 1; min-width: 160px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--bad); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  label.attach { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+  .chips button { font-size: 12px; padding: 4px 10px; border-radius: 999px; color: var(--muted); }
+  .event { border-left: 3px solid var(--line); padding: 6px 10px; margin: 8px 0; }
+  .event.payment { border-color: var(--accent); }
+  .event.approval_requested, .event.rule_change { border-color: var(--warn); }
+  .event.denied, .event.approval_rejected { border-color: var(--bad); }
+  .event .meta { color: var(--muted); font-size: 12px; font-family: ui-monospace, monospace; }
+  .note { background: var(--bubble-agent); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; white-space: pre-wrap; }
+  .note details { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .note details li { list-style: none; }
+  .card { border-radius: 10px; padding: 12px; margin: 8px 0; }
+  .card.warn { background: var(--warn-soft); }
+  .card .row { display: flex; gap: 8px; margin-top: 8px; }
+  .env { margin: 10px 0; }
+  .env .top { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .env small { color: var(--muted); }
+  .ok { color: var(--accent); } .no { color: var(--bad); }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Encargo <small>la plata viaja recién cuando hace falta</small></h1>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <button id="adv7" title="Simular el paso del tiempo">+7 días</button>
+    <button id="reset">Reiniciar</button>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>👵 Rosa <span>Rosario · recibe · pide por chat</span></h2>
+    <div class="scroll chat" id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <form id="reqForm">
+      <input type="text" id="reqText" placeholder="Ej: llegó la factura del gas, 21.300" aria-label="Pedido de Rosa" autocomplete="off">
+      <label class="attach"><input type="checkbox" id="attach"> 📎 adjuntar factura</label>
+      <button class="primary">Enviar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>🤖 Agente <span id="llm"></span></h2>
+    <div class="scroll" id="ledger"></div>
+  </section>
+
+  <section>
+    <h2>👩🏻 Valentina <span>Miami · envía · pone las reglas</span></h2>
+    <div class="scroll" id="sender"></div>
+    <form id="ruleForm">
+      <input type="text" id="ruleText" placeholder="Ej: en farmacia aprobá solo hasta 60 dólares" aria-label="Nueva regla">
+      <button>Proponer regla</button>
+    </form>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ars = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+const usd = (n) => 'US$' + Number(n).toFixed(2);
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (j && j.error) alert(j.error);
+  return j;
+};
+
+const SUGGESTED = [
+  ['Me llegó la factura de la luz, son 38.500 pesos', true],
+  ['Tengo que pagar el dentista, me pasaron un presupuesto de 145.000', true],
+  ['Necesito 120 mil en efectivo', false],
+  ['Remedios en la farmacia, 18.900 con receta', true],
+  ['Mandale 80.000 a un señor que me llamó del banco', false],
+];
+$('chips').innerHTML = SUGGESTED.map(([t, a], i) => `<button data-i="${i}">${esc(t)}</button>`).join('');
+$('chips').onclick = (e) => { const i = e.target.dataset.i; if (i == null) return; $('reqText').value = SUGGESTED[i][0]; $('attach').checked = SUGGESTED[i][1]; $('reqText').focus(); };
+
+const LABELS = { mandate_created: 'Mandato creado', request: 'Pedido recibido', payment: 'Pago ejecutado', approval_requested: 'Aprobación pedida', approval_granted: 'Aprobado por persona', approval_rejected: 'Rechazado por persona', denied: 'Rechazado por reglas', rule_change: 'Reglas cambiadas' };
+
+function render(s) {
+  $('llm').textContent = s.llm ? 'intérprete: Claude · decide: reglas' : 'intérprete local · decide: reglas';
+  $('stats').innerHTML = [
+    ['Día ' + s.day, `US$1 = ${ars(s.rate)}`],
+    [usd(s.balances.yield.USDC), 'en rendimiento (5% anual)'],
+    [usd(s.stats.yieldEarnedUSD), 'rendimiento ganado'],
+    [usd(s.stats.savedUSD), 'ahorrado vs remesa tradicional'],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+
+  // Chat de Rosa
+  $('chat').innerHTML = s.messages.filter((m) => m.to === 'agent_from_beneficiary' || m.to === 'beneficiary').map((m) =>
+    `<div class="msg ${m.to === 'beneficiary' ? 'agent' : 'me'}">${esc(m.text)}${m.cashCode ? `<br><span class="code">${m.cashCode}</span>` : ''}</div>`).join('') || '<p class="muted">Rosa le escribe al agente como le escribiría a su hija. Probá una de las sugerencias.</p>';
+  $('chat').scrollTop = 1e9;
+
+  // Bitácora
+  $('ledger').innerHTML = (s.ledgerValid ? '<p class="muted">🔗 Bitácora encadenada por hash · <span class="ok">íntegra</span></p>' : '<p class="no">Bitácora alterada</p>') +
+    s.ledger.slice().reverse().map((e) => `<div class="event ${e.type}">
+      <b>${LABELS[e.type] || e.type}</b> ${e.amountARS ? ars(e.amountARS) : ''} ${e.payeeName ? '→ ' + esc(e.payeeName) : ''}
+      ${e.type === 'payment' ? `<br><span class="muted">${usd(e.amountUSD)} @ ${e.rate.toFixed(2)} · aprobó: ${esc(e.approvedBy)}</span>` : ''}
+      ${e.type === 'request' ? `<br><span class="muted">"${esc(e.text)}" · interpretó: ${e.parsedBy}</span>` : ''}
+      ${e.summary ? `<br><span class="muted">${esc(e.summary)}</span>` : ''}
+      ${e.changes ? `<br><span class="muted">${e.changes.map(esc).join(' · ')}</span>` : ''}
+      ${e.reasons ? `<br><span class="muted">reglas: ${e.reasons.join(', ')}</span>` : ''}
+      <div class="meta">#${e.seq} · día ${e.day} · ${e.hash}</div></div>`).join('');
+
+  // Panel de Valentina
+  const pend = s.pending.map((p) => `<div class="card warn"><b>Aprobación pendiente</b><br>${ars(p.amountARS)} (≈${usd(p.amountUSD)}) para ${esc(p.payee)}<br><span class="muted">${p.reasons.map(esc).join(' ')}</span>
+    <div class="row"><button class="primary" data-approve="${p.id}">Aprobar pago</button><button class="danger" data-reject="${p.id}">Rechazar</button></div></div>`).join('');
+  const props = s.proposals.map((p) => `<div class="card warn"><b>${p.kind === 'trust' ? 'El agente propone más autonomía' : 'Confirmar cambio de reglas'}</b><br>${p.lines.map(esc).join('<br>')}
+    <div class="row"><button class="primary" data-accept="${p.id}">Confirmar</button><button data-discard="${p.id}">Descartar</button></div></div>`).join('');
+  const envs = s.envelopes.map((e) => `<div class="env"><div class="top"><span>${esc(e.label)}</span><span>${usd(e.spentUSD)} / ${usd(e.limitUSD)}</span></div>
+    <div class="bar"><i style="width:${Math.min(100, (e.spentUSD / e.limitUSD) * 100 || 0)}%"></i></div><small>aprueba solo hasta ${usd(e.autoApproveUSD)} por pedido</small></div>`).join('');
+  const notes = s.messages.filter((m) => m.to === 'sender').slice(-8).reverse().map((m) => `<div class="note">${esc(m.text)}
+    ${m.checks ? `<details><summary>Por qué (${m.checks.filter((c) => c.ok).length}/${m.checks.length} reglas OK)</summary><ul>${m.checks.map((c) => `<li class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '✗'} ${esc(c.detail)}</li>`).join('')}</ul></details>` : ''}
+    ${m.steps ? `<details><summary>Qué hice en Belo</summary><ul>${m.steps.map((st) => `<li>${esc(st.tool)}: ${esc(st.out)}</li>`).join('')}</ul></details>` : ''}</div>`).join('');
+  $('sender').innerHTML = pend + props + `<h3 style="font-size:13px;margin:12px 0 0">Sobres de este mes <span class="pill">tope total ${usd(s.mandate.monthlyBudgetUSD)}</span></h3>${envs}
+    <p class="muted">Máx. por operación ${usd(s.mandate.rules.maxPerTxUSD)} · solo comercios verificados · comprobante desde ${usd(s.mandate.rules.requireEvidenceAboveUSD)}</p>
+    <h3 style="font-size:13px;margin:12px 0 0">Lo que hizo el agente</h3>${notes || '<p class="muted">Todavía nada.</p>'}`;
+}
+
+const refresh = async () => render(await api('/api/state'));
+$('sender').onclick = async (e) => {
+  const d = e.target.dataset;
+  if (d.approve) await api('/api/decide', { id: d.approve, approve: true });
+  else if (d.reject) await api('/api/decide', { id: d.reject, approve: false });
+  else if (d.accept) await api('/api/proposal', { id: d.accept, accept: true });
+  else if (d.discard) await api('/api/proposal', { id: d.discard, accept: false });
+  else return;
+  refresh();
+};
+$('reqForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $('reqText').value.trim(); if (!text) return;
+  const btn = e.submitter; btn.disabled = true;
+  await api('/api/request', { text, hasAttachment: $('attach').checked });
+  $('reqText').value = ''; $('attach').checked = false; btn.disabled = false; refresh();
+};
+$('ruleForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $('ruleText').value.trim(); if (!text) return;
+  await api('/api/rules', { text }); $('ruleText').value = ''; refresh();
+};
+$('adv7').onclick = async () => { await api('/api/advance', { days: 7 }); refresh(); };
+$('reset').onclick = async () => { await api('/api/reset', {}); refresh(); };
+refresh();
+</script>
+</body>
+</html>
