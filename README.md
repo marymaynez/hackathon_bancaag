@@ -4,6 +4,8 @@
 
 ![demo](docs/demo.png)
 
+🎬 **Video del demo (sin audio, con subtítulos):** [docs/demo.mp4](docs/demo.mp4)
+
 ## El problema
 
 Millones de latinoamericanos mantienen a su familia desde otro país. Hoy una remesa funciona así:
@@ -78,6 +80,12 @@ npm start        # demo web en http://localhost:3000
 
 ```bash
 npm test         # 10 tests del motor de reglas y los flujos
+```
+
+Para volver a grabar el video del demo (requiere Playwright y el servidor corriendo):
+
+```bash
+node scripts/record-demo.cjs http://localhost:3000 docs
 ```
 
 Para que Claude interprete los pedidos (opcional):
